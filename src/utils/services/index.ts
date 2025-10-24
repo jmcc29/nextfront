@@ -1,1 +1,1 @@
-export * from "./FetchServiceFactory";
+export * from "@/utils/services/FetchServiceFactory";

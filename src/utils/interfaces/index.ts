@@ -3,11 +3,3 @@ export interface ResponseData {
   message: string;
   [key: string]: any;
 }
-
-export interface User {
-  id: string;
-  name: string;
-  username: string;
-  identityCard?: string;
-  position?: string;
-}

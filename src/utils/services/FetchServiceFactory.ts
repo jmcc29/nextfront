@@ -17,20 +17,14 @@ export class FetchServiceFactory extends APIConnectionFactory {
 
 const host = process.env.NEXT_PUBLIC_BACKEND_HOST || "localhost";
 const port = process.env.NEXT_PUBLIC_BACKEND_PORT || 3000;
-
 const baseUrl = `http://${host}:${port}/api/`;
-
 const factory = new FetchServiceFactory(baseUrl);
 
 export const apiClient = factory.createAPIConnection();
 
-const hostFrontend = process.env.NEXT_PUBLIC_SERVER_FRONTEND || "localhost";
-const portFrontend = process.env.NEXT_PUBLIC_SERVER_PORT_FRONTEND || 3000;
+const hostLogin = process.env.NEXT_PUBLIC_SERVER_FRONTEND || "localhost";
+const portLogin = process.env.LOGIN_FRONTEND_PORT || 3001;
+const baseUrlFront = `http://${hostLogin}:${portLogin}/api/`;
+const factoryFront = new FetchServiceFactory(baseUrlFront);
 
-const baseURLFrontend = `http://${hostFrontend}:${portFrontend}/`;
-
-const factoryFrontend = new FetchServiceFactory(baseURLFrontend);
-
-export const apiServerFrontend = factoryFrontend.createAPIConnection();
-
-export const urlLogin = baseURLFrontend;
+export const apiClientFront = factoryFront.createAPIConnection();

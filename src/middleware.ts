@@ -1,45 +1,49 @@
-import { NextResponse, NextRequest } from "next/server";
-import { cookies } from "next/headers";
+// middleware.ts (frontend 2) — versión con validación
+import { NextRequest, NextResponse } from "next/server";
 
-const redirectTo = (req: NextRequest, pathname: string) => {
-  const url = req.nextUrl.clone();
+export async function middleware(req: NextRequest) {
+  const sid = req.cookies.get("sid")?.value;
 
-  url.pathname = pathname;
-
-  return NextResponse.redirect(url);
-};
-
-export const middleware = async (req: NextRequest) => {
-  const response = NextResponse.next();
-
-  if (req.method === "OPTIONS") {
-    return response;
+  if (req.nextUrl.pathname === "/") {
+    const u = req.nextUrl.clone();
+    u.pathname = "/inicio";
+    return NextResponse.redirect(u);
   }
 
-  const cookieStore = await cookies();
-  const token = cookieStore.get("msp")?.value;
-  const path = req.nextUrl.pathname;
-
-  try {
-    if (path === "/") {
-      return token ? redirectTo(req, "/apphub") : redirectTo(req, "/login");
-    }
-
-    if (path === "/login") {
-      return token ? redirectTo(req, "/apphub") : response;
-    }
-
-    const protectedPaths = ["/apphub"];
-    const isProtected = protectedPaths.some((p) => path.startsWith(p));
-
-    if (isProtected && !token) {
-      return redirectTo(req, "/login");
-    }
-
-    return response;
-  } catch (e) {
-    console.error("Error verificando token en middleware:", e);
-
-    return redirectTo(req, "/login");
+  if (!sid) {
+    const u = req.nextUrl.clone();
+    u.pathname = "/api/auth/openid-connect";
+    u.searchParams.set("returnTo", req.nextUrl.pathname + req.nextUrl.search);
+    console.log("Redirigiendo a: ", u.toString());
+    return NextResponse.redirect(u);
   }
+
+//   // 🔍 validar que hay token para ESTE client_id
+//   try {
+//     const url = new URL(`${BACKEND_BASE}/api/auth/session`);
+//     url.searchParams.set("client_id", CLIENT_ID);
+//     // ✅ pásalo por query para que el backend lo lea con @Query('sid')
+//     url.searchParams.set("sid", sid!);
+//     const res = await fetch(url.toString(), {
+//       method: "GET",
+//       cache: "no-store",
+//     });
+
+//     if (res.ok) return NextResponse.next();
+//   } catch (_) {
+//     /* ignore */
+//   }
+
+  
+  // // si falta token de este cliente -> inicia su login
+  // const u = req.nextUrl.clone();
+  // u.pathname = "/auth/openid-connect";
+  // u.searchParams.set("returnTo", req.nextUrl.pathname + req.nextUrl.search);
+  // return NextResponse.redirect(u);
+  
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ["/((?!api/auth/|_next/|favicon.ico).*)"],
 };
