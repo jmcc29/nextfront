@@ -33,4 +33,4 @@ ejecutar en ambiente de producción
 ```
 pnpm build
 pnpm start
-```
+```# nextfront
