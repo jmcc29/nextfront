@@ -33,7 +33,7 @@ export default function HomePage() {
       <div>
         <h1 className="text-2xl font-semibold">Dashboard</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Bienvenido a <span className="font-medium">NovaHub</span>. Usa estas tarjetas para navegar por los
+          Bienvenido a <span className="font-medium">Frontend Prueba</span>. Usa estas tarjetas para navegar por los
           recursos y luego conectar permisos (Keycloak) por Space → Project → Módulos.
         </p>
       </div>

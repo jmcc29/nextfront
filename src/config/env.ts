@@ -2,7 +2,7 @@ export function getFrontendUrl(): string {
   const host = process.env.NEXT_PUBLIC_SERVER_FRONTEND_HOST;
   const port = process.env.NEXT_PUBLIC_SERVER_FRONTEND_PORT;
 
-  return `http://${host}:${port}/`;
+  return `http://${host}:${port}`;
 }
 
 export function getBackendUrl(): string {

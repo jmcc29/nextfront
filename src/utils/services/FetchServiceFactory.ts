@@ -1,6 +1,7 @@
 import { APIConnection } from "./APIConnection";
 import { APIConnectionFactory } from "./APIConnectionFactory";
 import { FetchService } from "./FetchService";
+import { getFrontendUrl, getBackendUrl } from "@/config/env";
 
 export class FetchServiceFactory extends APIConnectionFactory {
   private baseUrl: string;
@@ -15,16 +16,11 @@ export class FetchServiceFactory extends APIConnectionFactory {
   }
 }
 
-const host = process.env.NEXT_PUBLIC_BACKEND_HOST || "localhost";
-const port = process.env.NEXT_PUBLIC_BACKEND_PORT || 3000;
-const baseUrl = `http://${host}:${port}/api/`;
-const factory = new FetchServiceFactory(baseUrl);
-
+const baseUrlBackend = getBackendUrl()+"/api/";
+const baseUrlFrontend = getFrontendUrl();
+const factory = new FetchServiceFactory(baseUrlBackend);
+const factoryFront = new FetchServiceFactory(baseUrlFrontend);
 export const apiClient = factory.createAPIConnection();
 
-const hostLogin = process.env.NEXT_PUBLIC_SERVER_FRONTEND || "localhost";
-const portLogin = process.env.LOGIN_FRONTEND_PORT || 3001;
-const baseUrlFront = `http://${hostLogin}:${portLogin}/api/`;
-const factoryFront = new FetchServiceFactory(baseUrlFront);
-
-export const apiClientFront = factoryFront.createAPIConnection();
+export const apiServerFrontend = factoryFront.createAPIConnection();
+export const urlLogin = getFrontendUrl();

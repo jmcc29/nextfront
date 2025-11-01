@@ -3,3 +3,9 @@ export interface ResponseData {
   message: string;
   [key: string]: any;
 }
+
+export interface User {
+  name: string;
+  username: string;
+  email: string;
+}

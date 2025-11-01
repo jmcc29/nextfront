@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getFrontendUrl, getBackendUrl, getClientId } from "@/utils/env";
+import { getFrontendUrl, getBackendUrl, getClientId } from "@/config/env";
 export async function GET(req: NextRequest) {
   const frontendOrigin = getFrontendUrl();
   const backendBase = getBackendUrl();
