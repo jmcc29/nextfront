@@ -5,7 +5,7 @@ import { apiClient } from "@/utils/services";
 
 export async function logout(): Promise<void> {
   try {
-    await apiClient.POST("auth/logout", {});
+    await apiClient.DELETE("auth/logout", {});
   } catch {
     // opcional: log interno; no rompas el flujo de UI
   } finally {

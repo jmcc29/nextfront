@@ -1,20 +1,10 @@
-// src/components/server/Navbar.tsx
-import { Navbar as HNavbar, NavbarBrand, NavbarContent, NavbarItem } from "@heroui/navbar";
+// Server Component
+import { Navbar as HNavbar, NavbarBrand, NavbarContent } from "@heroui/navbar";
 import Link from "next/link";
-import UserComponent from "@/components/header/user";
+import UserComponent from "@/components/header/user"; // tu componente cliente
 import type { User as UserInterface } from "@/utils/interfaces";
 
-export interface NavItem {
-  label: string;
-  href: string;
-}
-
-interface Props {
-  user: UserInterface | null;
-  items?: NavItem[];
-}
-
-export default function Navbar({ user, items = [] }: Props) {
+export default function Navbar({ user }: { user: UserInterface | null }) {
   return (
     <HNavbar maxWidth="xl" position="static" className="shadow-sm">
       <NavbarBrand>
@@ -22,18 +12,6 @@ export default function Navbar({ user, items = [] }: Props) {
           Demo Recursos
         </Link>
       </NavbarBrand>
-
-      {items.length > 0 && (
-        <NavbarContent justify="center">
-          {items.map((item) => (
-            <NavbarItem key={item.href}>
-              <Link href={item.href} className="text-sm hover:text-green-700">
-                {item.label}
-              </Link>
-            </NavbarItem>
-          ))}
-        </NavbarContent>
-      )}
 
       <NavbarContent justify="end">
         {user && <UserComponent user={user} />}
