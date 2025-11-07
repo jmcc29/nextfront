@@ -7,12 +7,16 @@ import { Input } from "@heroui/input";
 import { Textarea } from "@heroui/input";
 import { useRouter } from "next/navigation";
 import { createProject } from "@/api/projects/create";
+import { usePermissions } from '@/utils/context/permissionsContext';
 
 export default function ProjectCreate({ orgId }: { orgId: string }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({ code: "", name: "", description: "" });
   const router = useRouter();
+  
+  const {can} = usePermissions();
+  const canCreate = can('projects', 'create');
 
   const onSubmit = async () => {
     setBusy(true);
@@ -33,7 +37,7 @@ export default function ProjectCreate({ orgId }: { orgId: string }) {
 
   return (
     <>
-      <Button size="sm" onPress={() => setOpen(true)}>Crear proyecto</Button>
+      <Button size="sm" onPress={() => setOpen(true)} isDisabled={!canCreate}>Crear proyecto</Button>
 
       <Modal isOpen={open} onOpenChange={setOpen}>
         <ModalContent>

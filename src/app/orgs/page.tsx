@@ -4,6 +4,7 @@ import EmptyState from "@/components/common/empty-state";
 import OrgCreate from "@/components/orgs/create";
 
 import { getOrgs } from "@/api/orgs/getAll"; // tu función de API
+import { Can } from "@/components/common/can";
 
 export default async function OrgsPage() {
   const orgs = await getOrgs(); // [{ id, code, name, description }]
@@ -20,7 +21,7 @@ export default async function OrgsPage() {
       <PageHeader
         title="Organizaciones"
         subtitle="Nivel raíz. Desde aquí accedes a Proyectos."
-        right={<OrgCreate />}
+        right={<OrgCreate/>}
       />
 
       {items.length ? (

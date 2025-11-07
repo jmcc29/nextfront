@@ -9,3 +9,9 @@ export interface User {
   username: string;
   email: string;
 }
+
+export interface Permission {
+  scopes: string [];
+  rsid: string;
+  rsname:string;
+}

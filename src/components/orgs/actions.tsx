@@ -10,6 +10,8 @@ import { useRouter } from "next/navigation";
 // Ajusta estos imports a tus helpers reales:
 import { updateOrg } from "@/api/orgs/update";
 import { deleteOrg } from "@/api/orgs/remove";
+import { usePermissions } from "@/utils/context/permissionsContext";
+import { Can } from "../common/can";
 
 export default function OrgActions({
   orgId,          // orgId = code (alpha, beta, etc.)
@@ -19,7 +21,7 @@ export default function OrgActions({
   initial: { code: string; name: string; description?: string };
 }) {
   const router = useRouter();
-
+  const {can} = usePermissions();
   // Edit
   const [openEdit, setOpenEdit] = useState(false);
   const [busyEdit, setBusyEdit] = useState(false);
@@ -52,13 +54,17 @@ export default function OrgActions({
 
   return (
     <div className="flex items-center gap-2">
-      <Button size="sm" variant="flat" onPress={() => setOpenEdit(true)}>
-        Editar
-      </Button>
-      <Button size="sm" color="danger" variant="flat" onPress={() => setOpenDel(true)}>
-        Eliminar
-      </Button>
-
+      <Can rsname="orgs" scope="update">
+        <Button size="sm" variant="flat" onPress={() => setOpenEdit(true)}>
+          Editar
+        </Button>  
+      </Can>
+      
+      <Can rsname="orgs" scope="delete">
+        <Button size="sm" color="danger" variant="flat" onPress={() => setOpenDel(true)}>
+          Eliminar
+        </Button>
+      </Can>
       {/* Modal Editar */}
       <Modal isOpen={openEdit} onOpenChange={setOpenEdit}>
         <ModalContent>

@@ -4,6 +4,7 @@ import EmptyState from "@/components/common/empty-state";
 import ProjectCreate from "@/components/projects/create";
 
 import { getProjectsByOrg } from "@/api/projects/getByOrg"; //IMPORTANTE Función de API
+import { Can } from "@/components/common/can";
 
 export default async function OrgProjectsPage({
   params,
@@ -26,7 +27,11 @@ export default async function OrgProjectsPage({
       <PageHeader
         title="Proyectos"
         subtitle="Todos los proyectos de esta organización."
-        right={<ProjectCreate orgId={orgId} />}
+        right={
+          <Can rsname="projects" scope="create">
+            <ProjectCreate orgId={orgId} />
+          </Can>
+        }
       />
 
       {items.length ? <ResourceList items={items} /> : <EmptyState text="Aún no hay proyectos." />}
