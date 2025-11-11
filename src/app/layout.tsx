@@ -14,7 +14,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // Ítems raíz (recuerda que Project/Task dependen de Org)
   const menuItems = [
     { label: "Inicio", href: "/inicio" },
-    { label: "Organizaciones", href: "/orgs" },
+    { label: "Organizaciones", href: "/orgs", rsname: "orgs", scope: "list" },
   ];
 
   return (

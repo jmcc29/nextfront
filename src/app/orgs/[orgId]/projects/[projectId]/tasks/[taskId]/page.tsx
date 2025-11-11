@@ -4,6 +4,7 @@ import EmptyState from "@/components/common/empty-state";
 import TaskActions from "@/components/tasks/actions";
 
 import { getTaskById } from "@/api/tasks/getById";
+import { requirePermission } from "@/utils/helpers/permissions-srr";
 
 function StatusBadge({ status }: { status: string }) {
   const map: Record<string, string> = {
@@ -20,6 +21,8 @@ export default async function TaskDetailPage({
 }: {
   params: Promise<{ orgId: string; projectId: string; taskId: string }>;
 }) {
+  await requirePermission("tasks", "view-single");
+  
   const { orgId, projectId, taskId } = await params;
 
   const task = await getTaskById(`task:${orgId}:${projectId}:${taskId}`);

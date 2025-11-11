@@ -10,6 +10,7 @@ import ProjectForm, { ProjectPayload } from "./form";
 // Ajusta a tus helpers reales
 import { updateProject } from "@/api/projects/update";
 import { deleteProject } from "@/api/projects/remove";
+import { usePermissions } from "@/utils/context/permissionsContext";
 
 export default function ProjectActions({
   orgId,
@@ -21,7 +22,9 @@ export default function ProjectActions({
   initial: { code: string; name: string; description?: string };
 }) {
   const router = useRouter();
-
+  const {can} = usePermissions();
+  const canUpdate = can('projects', 'update');
+  const canDelete = can('projects', 'delete');
   // Edit
   const [openEdit, setOpenEdit] = useState(false);
   const [busyEdit, setBusyEdit] = useState(false);
@@ -54,10 +57,10 @@ export default function ProjectActions({
 
   return (
     <div className="flex items-center gap-2">
-      <Button size="sm" variant="flat" onPress={() => setOpenEdit(true)}>
+      <Button size="sm" variant="flat" onPress={() => setOpenEdit(true)} isDisabled={!canUpdate}>
         Editar
       </Button>
-      <Button size="sm" color="danger" variant="flat" onPress={() => setOpenDel(true)}>
+      <Button size="sm" color="danger" variant="flat" onPress={() => setOpenDel(true)} isDisabled={!canDelete}>
         Eliminar
       </Button>
 

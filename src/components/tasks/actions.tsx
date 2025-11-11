@@ -10,6 +10,7 @@ import TaskForm, { TaskPayload } from "./form";
 // ajusta a tus helpers reales
 import { updateTask } from "@/api/tasks/update";
 import { deleteTask } from "@/api/tasks/remove";
+import { usePermissions } from "@/utils/context/permissionsContext";
 
 export default function TaskActions({
   orgId,
@@ -29,7 +30,9 @@ export default function TaskActions({
   };
 }) {
   const router = useRouter();
-
+  const {can} = usePermissions();
+  const canEdit = can('tasks', 'update');
+  const canDelete = can('tasks', 'delete');
   // Edit
   const [openEdit, setOpenEdit] = useState(false);
   const [busyEdit, setBusyEdit] = useState(false);
@@ -67,10 +70,10 @@ export default function TaskActions({
 
   return (
     <div className="flex items-center gap-2">
-      <Button size="sm" variant="flat" onPress={() => setOpenEdit(true)}>
+      <Button size="sm" variant="flat" onPress={() => setOpenEdit(true)} isDisabled={!canEdit} >
         Editar
       </Button>
-      <Button size="sm" color="danger" variant="flat" onPress={() => setOpenDel(true)}>
+      <Button size="sm" color="danger" variant="flat" onPress={() => setOpenDel(true)} isDisabled={!canDelete}>
         Eliminar
       </Button>
 

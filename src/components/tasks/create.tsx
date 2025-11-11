@@ -8,6 +8,7 @@ import { Textarea } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
 import { useRouter } from "next/navigation";
 import { createTask } from "@/api/tasks/create"; // IMPORTANTE función de API
+import { usePermissions } from "@/utils/context/permissionsContext";
 
 const statuses = [
   { key: "pending", label: "Pendiente" },
@@ -26,6 +27,8 @@ export default function TaskCreate({ orgId, projectId }: { orgId: string; projec
     status: "pending",
   });
   const router = useRouter();
+  const {can} = usePermissions();
+  const canCreate = can('tasks', 'create');
 
   const onSubmit = async () => {
     const num = Number(form.taskNumber);
@@ -52,7 +55,7 @@ export default function TaskCreate({ orgId, projectId }: { orgId: string; projec
 
   return (
     <>
-      <Button size="sm" onPress={() => setOpen(true)}>Crear tarea</Button>
+      <Button size="sm" onPress={() => setOpen(true)} isDisabled={!canCreate}>Crear tarea</Button>
 
       <Modal isOpen={open} onOpenChange={setOpen}>
         <ModalContent>

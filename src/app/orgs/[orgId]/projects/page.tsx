@@ -5,12 +5,14 @@ import ProjectCreate from "@/components/projects/create";
 
 import { getProjectsByOrg } from "@/api/projects/getByOrg"; //IMPORTANTE Función de API
 import { Can } from "@/components/common/can";
+import { requirePermission } from "@/utils/helpers/permissions-srr";
 
 export default async function OrgProjectsPage({
   params,
 }: {
   params: Promise<{ orgId: string }>;
 }) {
+  await requirePermission("projects", "list");
   const { orgId } = await params;
 
   const projects = await getProjectsByOrg(orgId);

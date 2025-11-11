@@ -4,9 +4,10 @@ import EmptyState from "@/components/common/empty-state";
 import OrgCreate from "@/components/orgs/create";
 
 import { getOrgs } from "@/api/orgs/getAll"; // tu función de API
-import { Can } from "@/components/common/can";
-
+import { usePermissions } from "@/utils/context/permissionsContext";
+import { requirePermission } from "@/utils/helpers/permissions-srr";
 export default async function OrgsPage() {
+  await requirePermission("orgs", "list"); 
   const orgs = await getOrgs(); // [{ id, code, name, description }]
 
   const items = (orgs || []).map((o) => ({

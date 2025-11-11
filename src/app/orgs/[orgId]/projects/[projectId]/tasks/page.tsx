@@ -4,12 +4,15 @@ import EmptyState from "@/components/common/empty-state";
 import TaskCreate from "@/components/tasks/create";
 
 import { getTasksByProject } from "@/api/tasks/getByProject"; //IMPORTANTE Función de API
+import { requirePermission } from "@/utils/helpers/permissions-srr";
 
 export default async function ProjectTasksPage({
   params,
 }: {
   params: Promise<{ orgId: string; projectId: string }>;
 }) {
+  await requirePermission("tasks", "list");
+  
   const { orgId, projectId } = await params;
 
   const tasks = await getTasksByProject(orgId, projectId);
